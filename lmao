@@ -1,0 +1,94 @@
+1. Convert List and Tuple into NumPy Arrays
+import numpy as np
+list1 = [1, 2, 3, 4, 5]
+arr_from_list = np.array(list1)
+print("Array from list:", arr_from_list)
+tuple1 = (10, 20, 30, 40)
+arr_from_tuple = np.array(tuple1)
+print("Array from tuple:", arr_from_tuple)
+Output:
+Array from list: [1 2 3 4 5]
+Array from tuple: [10 20 30 40]
+
+
+2. Convert Centigrade ↔ Fahrenheit
+C = np.array([0, 20, 37, 100])
+F = (C * 9/5) + 32
+print("Centigrade to Fahrenheit:", F)
+F_values = np.array([32, 68, 98.6, 212])
+C_values = (F_values - 32) * 5/9
+print("Fahrenheit to Centigrade:", C_values)
+Output:
+Centigrade to Fahrenheit: [ 32. 68. 98.6 212. ]
+Fahrenheit to Centigrade: [ 0. 20. 37. 100.]
+
+
+3. Real and Imaginary Parts
+complex_arr = np.array([2 + 3j, 4 - 5j, 1 + 2j])
+print("Real parts:", complex_arr.real)
+print("Imaginary parts:", complex_arr.imag)
+Output:
+Real parts: [2. 4. 1.]
+Imaginary parts: [ 3. -5. 2.]
+
+
+4. Save NumPy Array as CSV
+arr = np.array([[10, 20, 30], [40, 50, 60]])
+np.savetxt("array_data.csv", arr, delimiter=",", fmt="%d")
+print("Array saved to array_data.csv")
+Output:
+Array saved to array_data.csv
+(array_data.csv content)
+10,20,30
+40,50,60
+
+
+5. Arithmetic Operations
+x = np.array([10, 20, 30])
+y = np.array([1, 2, 3])
+print("Addition:", x + y)
+print("Subtraction:", x - y)
+print("Multiplication:", x * y)
+print("Division:", x / y)
+Output:
+Addition: [11 22 33]
+Subtraction: [ 9 18 27]
+Multiplication: [10 40 90]
+Division: [10. 10. 10.]
+
+
+6. Transpose an Array
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+print("Original:\n", matrix)
+print("Transpose:\n", matrix.T)
+Output:
+Original:
+[[1 2 3]
+ [4 5 6]]
+Transpose:
+[[1 4]
+ [2 5]
+ [3 6]]
+
+
+7. Create Simple Pandas DataFrame
+import pandas as pd
+data = {'Name': ['Alex', 'Bob', 'Clarke'], 'Age': [25, 30, 28]}
+df = pd.DataFrame(data)
+print(df)
+Output:
+ Name Age
+0 Alex 25
+1 Bob 30
+2 Clarke 28
+
+
+8. DataFrame from Dict of Lists
+data = {'Company': ['Tata', 'BMW', 'Ford'], 'Price': [25000, 50000, 30000]}
+df2 = pd.DataFrame(data)
+print(df2)
+Output:
+ Company Price
+0 Tata 25000
+1 BMW 50000
+2 Ford 30000
